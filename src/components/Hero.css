@@ -1,0 +1,98 @@
+.hero {
+  position: relative;
+  min-height: calc(100vh - 76px);
+  max-height: 820px;
+  display: flex;
+  align-items: center;
+  background-color: #1e1a16;
+  background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(30, 26, 22, 0.88) 0%,
+    rgba(30, 26, 22, 0.65) 55%,
+    rgba(30, 26, 22, 0.4) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  padding: 4rem 0;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3c19d;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #faf6f0;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: #f3c19d;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: rgba(250, 246, 240, 0.88);
+  max-width: 540px;
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-btn-outline {
+  border: 1.5px solid rgba(250, 246, 240, 0.7);
+  color: #faf6f0;
+  background-color: transparent;
+}
+
+.hero-btn-outline:hover {
+  background-color: #faf6f0;
+  color: var(--text-main);
+  border-color: #faf6f0;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(30, 26, 22, 0.75) 0%,
+      rgba(30, 26, 22, 0.82) 100%
+    );
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
