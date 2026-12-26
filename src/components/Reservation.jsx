@@ -1,6 +1,11 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { restaurantInfo } from '../data/menuData';
 import './Reservation.css';
+
+const EMAILJS_SERVICE_ID = 'service_lm58v1p';
+const EMAILJS_TEMPLATE_ID = 'template_21gy3mg';
+const EMAILJS_PUBLIC_KEY = 'iR1rCJcg17IzRaD2T';
 
 const initialForm = {
   name: '',
@@ -14,7 +19,7 @@ const initialForm = {
 
 export default function Reservation() {
   const [formData, setFormData] = useState(initialForm);
-  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success'
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,13 +30,22 @@ export default function Reservation() {
     e.preventDefault();
     setStatus('submitting');
 
-    // Demo submission flow (replace with EmailJS fetch/send when ready)
-    setTimeout(() => {
-      setStatus('success');
-      setFormData(initialForm);
-    }, 600);
+    emailjs
+      .send(
+        'YOUR_SERVICE_ID',
+        'YOUR_TEMPLATE_ID',
+        formData,
+        'YOUR_PUBLIC_KEY'
+      )
+      .then(() => {
+        setStatus('success');
+        setFormData(initialForm);
+      })
+      .catch((error) => {
+        console.error('EmailJS error:', error);
+        setStatus('error');
+      });
   };
-
   return (
     <section id="reservation" className="section reservation-section">
       <div className="container reservation-grid">
@@ -188,7 +202,11 @@ export default function Reservation() {
                   onChange={handleChange}
                 />
               </div>
-
+                {status === 'error' && (
+  <p style={{ color: '#c05621', fontSize: '0.9rem' }}>
+    Something went wrong sending your request. Please try again.
+  </p>
+)}
               <button
                 type="submit"
                 className="btn btn-primary reservation-submit"
