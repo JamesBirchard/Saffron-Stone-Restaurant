@@ -32,10 +32,10 @@ export default function Reservation() {
 
     emailjs
       .send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
+        'service_lm58v1p',
+        'template_21gy3mg',
         formData,
-        'YOUR_PUBLIC_KEY'
+        'iR1rCJcg17IzRaD2T'
       )
       .then(() => {
         setStatus('success');
